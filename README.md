@@ -4,9 +4,30 @@ App de terminal em Python que gera jogos da Mega-Sena e confere os seus jogos co
 
 > As regras de geração definem só o formato dos jogos. Elas **não aumentam a chance de ganhar**: toda combinação de 6 números tem 1 chance em 50.063.860.
 
-## Como usar
+## Requisitos
 
-Precisa de Python 3.8 ou mais novo e de internet na primeira vez.
+- Python 3.8 ou mais novo
+- Bibliotecas:
+
+| Biblioteca | Para que serve |
+|---|---|
+| `pandas` | Ler e analisar o histórico de concursos |
+| `openpyxl` | Abrir os arquivos `.xlsx` |
+| `truststore` | Validar o certificado do site da Caixa pelo sistema (só no Python 3.10 ou mais novo) |
+
+O app verifica as bibliotecas ao abrir e pergunta se pode instalar as que faltam. Para instalar na mão:
+
+```
+pip install -r requirements.txt
+```
+
+### Funciona offline?
+
+Sim. Com as bibliotecas instaladas e a `Mega-Sena.xlsx` na pasta, o app roda sem internet. Ele avisa que não conseguiu atualizar e usa a planilha que já está lá.
+
+A internet só é necessária para instalar as bibliotecas, baixar a planilha e buscar concursos novos. Para nem tentar atualizar, mude `ATUALIZAR_AO_ABRIR` para `False` no começo de `mega_historico.py`.
+
+## Como usar
 
 ```
 git clone https://github.com/madsonrick/mega-sena.git
@@ -14,7 +35,7 @@ cd mega-sena
 python mega_historico.py
 ```
 
-No Linux, use `python3`. Na primeira vez, o app pergunta se pode instalar o que falta (`pandas`, `openpyxl` e `truststore`) e baixa a planilha de resultados da Caixa.
+No Linux, use `python3`. Se a planilha de resultados não estiver na pasta, o app baixa a da Caixa.
 
 ```
 --- MENU ---
