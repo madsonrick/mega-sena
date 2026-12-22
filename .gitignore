@@ -1,0 +1,11 @@
+# Resultados: o app baixa da Caixa
+Mega-Sena.xlsx
+Mega-Sena-anterior.xlsx
+Mega-Sena.baixando
+
+# Jogos pessoais
+Meus-Jogos.xlsx
+
+# Python
+.venv/
+__pycache__/
